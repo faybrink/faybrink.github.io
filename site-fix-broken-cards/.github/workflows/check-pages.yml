@@ -1,0 +1,17 @@
+name: Check for missing blog posts
+
+# Runs on every push. Fails (and GitHub emails you) if blog.html, feed.xml or
+# sitemap.xml, live or queued, link to a blog post that doesn't exist.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check every blog link has a page
+        run: python3 .github/scripts/check_pages.py
