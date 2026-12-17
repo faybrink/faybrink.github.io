@@ -77,3 +77,9 @@ jobs:
             -H "Content-Type: application/json; charset=utf-8" \
             -d "{\"host\":\"${SITE_HOST}\",\"key\":\"${INDEXNOW_KEY}\",\"keyLocation\":\"https://${SITE_HOST}/${INDEXNOW_KEY}.txt\",\"urlList\":${URLS}}" \
             -w "\nIndexNow response code: %{http_code}\n"
+
+      # Runs even if publishing failed. A failure here means a blog card, feed
+      # item or sitemap entry points to a post that doesn't exist.
+      - name: Check for missing blog posts
+        if: always()
+        run: python3 .github/scripts/check_pages.py
